@@ -35,7 +35,7 @@ public final class Legendary extends JavaPlugin implements Listener {
  Sword recipe(Recipe r){if(r instanceof Keyed k)for(Sword s:Sword.values())if(key(s).equals(k.getKey()))return s;return null;}
  boolean crafted(Sword s){return getConfig().getBoolean("crafted."+s.id());}
  void register(Sword s){Bukkit.removeRecipe(key(s));if(crafted(s))return;ShapedRecipe r=new ShapedRecipe(key(s),item(s));r.shape(s.pattern.split(" "));for(int n=0;n<s.ingredients.length;n++)r.setIngredient((char)('A'+n),s.ingredients[n]);Bukkit.addRecipe(r);}
- @Override public void onEnable(){for(Sword s:Sword.values())register(s);getServer().getPluginManager().registerEvents(this,this);}
+ @Override public void onEnable(){for(Sword s:Sword.values())register(s);getServer().getPluginManager().registerEvents(this,this);SwordResourcePack.enable(this);}
  @Override public void onDisable(){saveConfig();for(Sword s:Sword.values())Bukkit.removeRecipe(key(s));}
  @EventHandler public void prepare(PrepareItemCraftEvent e){Sword s=recipe(e.getRecipe());if(s!=null&&(crafted(s)||Arrays.stream(e.getInventory().getMatrix()).anyMatch(i->kind(i)!=null)))e.getInventory().setResult(null);}
  @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void craft(CraftItemEvent e){Sword s=recipe(e.getRecipe());if(s==null)return;if(crafted(s)||e.isShiftClick()||e.getClick()!=ClickType.LEFT||Arrays.stream(e.getInventory().getMatrix()).anyMatch(i->kind(i)!=null)){e.setCancelled(true);e.getWhoClicked().sendMessage("Use a normal left click; each sword can be crafted only once.");return;}getConfig().set("crafted."+s.id(),true);saveConfig();Bukkit.getScheduler().runTask(this,()->Bukkit.removeRecipe(key(s)));}
