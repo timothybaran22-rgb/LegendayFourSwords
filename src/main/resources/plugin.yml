@@ -1,0 +1,13 @@
+name: LegendaryFourSwords
+version: '1.0'
+main: swords.Legendary
+api-version: '1.21.11'
+commands:
+  rules: {}
+  discord: {}
+  recipe: {}
+  swordreset:
+    permission: legendary.admin
+permissions:
+  legendary.admin:
+    default: op
